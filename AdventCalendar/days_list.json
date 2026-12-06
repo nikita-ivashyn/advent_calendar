@@ -1,0 +1,17 @@
+[
+    {
+        "number": 1,
+        "activityName": "Couch Potato",
+        "activityDescription": "Couch Potato fancy description here!"
+    },
+    {
+        "number": 2,
+        "activityName": "Hot Chocolate Bomb!",
+        "activityDescription": "Hot Chocolate Bomb fancy description here!"
+    },
+    {
+        "number": 3,
+        "activityName": "Hot Chocolate Bomb 2!",
+        "activityDescription": "Hot Chocolate Bomb fancy description here!"
+    }
+]

@@ -1,8 +1,7 @@
-//
-//  DayDTO.swift
-//  AdventCalendar
-//
-//  Created by Nikita Ivashyn on 2026-12-05.
-//
-
 import Foundation
+
+struct DayDTO: Codable {
+    let number: Int
+    let activityName: String
+    let activityDescription: String
+}

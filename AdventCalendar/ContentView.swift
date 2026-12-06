@@ -6,13 +6,20 @@ struct ContentView: View {
             alignment: .center,
             spacing: 44.0
         ) {
-            ImagesView(systemName: "house.fill", count: 5)
-            ImagesView(systemName: "person.3", count: 3)
+//            ImagesView(systemName: "house.fill", count: 5)
+//            ImagesView(systemName: "person.3", count: 3)
             TextsView()
         }
         .padding()
     }
 }
+
+let test = DaysDataSource()
+let test2 = DaysStorage()
+let test3 = DaysRepository(
+    daysDataSource: test,
+    daysStorage: test2
+)
 
 struct TextsView: View {
     var body: some View {
@@ -20,19 +27,23 @@ struct TextsView: View {
             alignment: .leading,
             spacing: 44.0
         ) {
-            Text(
-                """
-                    Hello, world!
-                    This is Nikita's sufferung!!
-                """
-            )
-            
-            Text(
-                """
-                    Hello, world!
-                    This is Nikita's sufferung!!
-                """
-            )
+            VStack(spacing: 44.0) {
+                ForEach(test3.getDaysGrid(columnNumber: 2), id: \.self) { row in
+                    HStack {
+                        ForEach(row, id: \.self) { item in
+                            Text(
+                                item.title
+                            ).onTapGesture {
+                                test3.setOpenedDay(number: item.id)
+                                test2.set(option: "bd", to: 3)
+                            }
+                            .underline(!item.options.isEmpty, color: .black)
+                            .foregroundColor(item.isOpened ? .red : .blue)
+                        }
+                    }
+                }
+            }
+            .padding()
         }
         .padding()
     }
